@@ -1,0 +1,330 @@
+{
+  "kit": {
+    "theme": "amber",
+    "accent": "ff2a6ed0"
+  },
+  "qlinkGroups": "rows",
+  "style": {
+    "background": "ff0e0f12",
+    "accent": "ff2a6ed0",
+    "text": "ffece6d6",
+    "muted": "ffb8b4a6"
+  },
+  "pages": [
+    {
+      "name": "OSC",
+      "background": "bg_osc.png",
+      "controls": [
+        {
+          "param": "Osc1 Range",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc1 Saw",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc1 Pulse",
+          "widget": "switch"
+        },
+        {
+          "param": "Pulse Width",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc2 Range",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc2 Saw",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc2 Pulse",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc2 Semitone",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc2 Detune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Osc2 Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "Env > Osc2",
+          "widget": "knob"
+        },
+        {
+          "param": "Drift",
+          "widget": "knob"
+        },
+        {
+          "param": "Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Glide",
+          "widget": "knob"
+        },
+        {
+          "param": "Unison Detune",
+          "widget": "knob"
+        },
+        {
+          "param": "Stereo Spread",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FILTER ENV",
+      "background": "bg_filterenv.png",
+      "controls": [
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob"
+        },
+        {
+          "param": "Filter Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Env Amount",
+          "widget": "knob"
+        },
+        {
+          "param": "Filt Attack",
+          "widget": "fader"
+        },
+        {
+          "param": "Filt Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Filt Sustain",
+          "widget": "fader"
+        },
+        {
+          "param": "Filt Release",
+          "widget": "fader"
+        },
+        {
+          "param": "Amp Attack",
+          "widget": "fader"
+        },
+        {
+          "param": "Amp Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Amp Sustain",
+          "widget": "fader"
+        },
+        {
+          "param": "Amp Release",
+          "widget": "fader"
+        },
+        {
+          "param": "Key Follow",
+          "widget": "knob"
+        },
+        {
+          "param": "Velocity",
+          "widget": "knob"
+        },
+        {
+          "param": "Bend Range",
+          "widget": "knob"
+        },
+        {
+          "param": "Volume",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "LFO MOD",
+      "background": "bg_lfomod.png",
+      "controls": [
+        {
+          "param": "LFO Shape",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO Delay",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO > Pitch",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO > Osc1",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO > Osc2",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO > Filter",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO > PW",
+          "widget": "knob"
+        },
+        {
+          "param": "Wheel > Pitch",
+          "widget": "knob"
+        },
+        {
+          "param": "Wheel > Filter",
+          "widget": "knob"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "widget": "empty"
+        }
+      ]
+    },
+    {
+      "name": "CHORUS DELAY",
+      "background": "bg_chorusdelay.png",
+      "controls": [
+        {
+          "param": "Chorus On",
+          "widget": "switch"
+        },
+        {
+          "param": "Chorus Speed",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Intensity",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Mix",
+          "widget": "knob"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "param": "Delay On",
+          "widget": "switch"
+        },
+        {
+          "param": "Delay Time",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Sync",
+          "widget": "switch"
+        },
+        {
+          "param": "Delay Division",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Delay Feedback",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Damp",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Width",
+          "widget": "knob"
+        },
+        {
+          "param": "Delay Mix",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "REVERB",
+      "background": "bg_reverb.png",
+      "controls": [
+        {
+          "param": "Reverb On",
+          "widget": "switch"
+        },
+        {
+          "param": "Reverb Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Reverb Size",
+          "widget": "knob"
+        },
+        {
+          "param": "Reverb Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Reverb Pre-Delay",
+          "widget": "knob"
+        },
+        {
+          "param": "Reverb Damp",
+          "widget": "knob"
+        },
+        {
+          "param": "Shimmer Amount",
+          "widget": "knob"
+        },
+        {
+          "param": "Shimmer Pitch",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Reverb Mix",
+          "widget": "knob"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "widget": "empty"
+        }
+      ]
+    }
+  ]
+}
