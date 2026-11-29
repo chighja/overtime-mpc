@@ -1,0 +1,19 @@
+{
+ "id": "overtime",
+ "name": "Overtime",
+ "author": "BIG1990",
+ "repo": "chighja/overtime-mpc",
+ "kind": "instrument",
+ "style": "polysynth",
+ "tags": [
+  "analog",
+  "polysynth",
+  "oberheim-style",
+  "pads",
+  "brass"
+ ],
+ "license": "MIT",
+ "summary": "OB-Xa-style 8-voice analog polysynth: two oscillators with sync, 2- or 4-pole filter, LFO, Poly/Unison/Mono modes, plus Chorus, Delay and Reverb with Shimmer. 64 original patches. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
+ "screenshot": "https://raw.githubusercontent.com/chighja/overtime-mpc/v1.0.0/docs/previews/overtime-filter-env.jpg",
+ "asset_pattern": "*-mpc-armv7.zip"
+}
