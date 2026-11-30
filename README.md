@@ -47,6 +47,10 @@ The original's factory memory lists were not available to me, so these programs 
 - **G** (49-56): G1 Unison Brass, G2 Super Saw, G3 Unison Bass, G4 Unison Sync, G5 Unison Pad, G6 Octave Stack, G7 Funk Unison, G8 Unison PWM
 - **H** (57-64): H1 Shimmer Pad, H2 Shimmer Keys, H3 Hall Strings, H4 Angel Choir, H5 Space Pluck, H6 Plate Brass, H7 Cathedral Pad, H8 Shimmer Lead
 
+## 1.1.0 - new front panel
+
+Redesigned screens: black panel with cream lettering, blue pinstripes, numbered knobs and wood cheeks. Same sound and parameters as the previous version.
+
 ## Install
 Copy the "BIG1990 - VST - Overtime" folder into a "VST2 Plugins" folder on your MPC drive. MPC OS 3.10.1 or later with External plugins enabled (Preferences > Enhancements (Beta) > Enable Enhancements and External Plugin Support). Instrument: does not run on the MPC Sample.
 
