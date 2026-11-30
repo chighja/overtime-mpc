@@ -1,3 +1,4 @@
+import re
 import json, os, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 mod=sys.argv[1] if len(sys.argv)>1 else "spec"
@@ -8,7 +9,7 @@ lines=[]
 for bi,(bank,items) in enumerate(BANKS):
     for si,(name,d) in enumerate(items):
         idx=sum(len(b[1]) for b in BANKS[:bi])+si
-        d=dict(d)
+        d={k:v for k,v in d.items() if not re.match(r'k(Eq|Dl|Rv)[A-Z]',k)}  # FXKEY: Eq/Delay/Reverb removed (Phaser+Chorus kept)
         if str(idx) in vols: d['kVolume']=vols[str(idx)]
         pairs=", ".join("{%s, %sf}"%(k,repr(float(v))) for k,v in d.items())
         lines.append(f'        program("{bank}{si+1} {name}", {{{pairs}}});')

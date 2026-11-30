@@ -217,6 +217,75 @@
           "widget": "empty"
         }
       ]
+    },
+    {
+      "name": "MOD FX",
+      "controls": [
+        {
+          "param": "Chorus On",
+          "widget": "switch"
+        },
+        {
+          "param": "Chorus Speed",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Intensity",
+          "widget": "knob"
+        },
+        {
+          "param": "Chorus Mix",
+          "widget": "knob"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "widget": "empty"
+        },
+        {
+          "param": "Phaser On",
+          "widget": "switch"
+        },
+        {
+          "param": "Phaser Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Phaser Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Phaser Center",
+          "widget": "knob"
+        },
+        {
+          "param": "Phaser Feedback",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Phaser Stages",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Phaser Mix",
+          "widget": "knob"
+        },
+        {
+          "widget": "empty"
+        }
+      ],
+      "background": "bg_modfx.png"
     }
   ]
 }

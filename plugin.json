@@ -1,7 +1,7 @@
 {
   "name": "Overtime",
   "manufacturer": "BIG1990",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "format": "vst2",
   "kind": "instrument",
   "uid": "BOvT",
@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/overtime-arm32.so",
   "file64": "VST/overtime-arm64.so",
-  "description": "Overtime: an OB-Xa-style 8-voice analog polysynth with a multimode 2-pole filter, 4-pole ladder, free-running oscillators and per-voice analog drift. 64 programs.",
+  "description": "Overtime: an OB-Xa-style 16-voice analog polysynth with a multimode 2-pole filter, 4-pole ladder, free-running oscillators, per-voice analog drift, chorus and phaser. 64 programs.",
   "author": "BIG1990",
   "url": "",
   "license": "MIT"
