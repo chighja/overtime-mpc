@@ -21,6 +21,7 @@
 #include "dsp/noise.h"
 #include "big_analog.h"
 #include "big_modfx.h"
+#include "big_limiter.h"
 
 using namespace mpc::dsp;
 
@@ -232,7 +233,7 @@ public:
     {
         sr_ = (float)sampleRate;
         fx_.prepare(sampleRate);
-        lim_.prepare(sampleRate, 0.85f);
+        lim_.prepare(sampleRate, 0.84f); chordG_ = 1.0f; chordA_ = 1.0f - std::exp(-1.0f / (0.06f * (float)sampleRate));
         for (auto& v : voices_)
         {
             v.lad.setSampleRate(sampleRate); v.dc.setSampleRate((float)sampleRate);
@@ -247,7 +248,7 @@ public:
     void reset() override
     {
         fx_.reset();
-        lim_.reset();
+        lim_.reset(); chordG_ = 1.0f;
         for (auto& v : voices_) { v.fenv.reset(); v.aenv.reset(); v.lad.reset(); v.svf.reset(); v.note = -1; }
         for (auto& g : groups_) g = Group();
         stackN_ = 0; sustainDown_ = false;
@@ -276,20 +277,24 @@ public:
         }
         render(L, R, pos, ctx.numFrames);
 
+        // Chord compensation: a full chord is much hotter than one note, so the level eases down as more voices sound.
+        int sounding = 0; for (const auto& v : voices_) if (v.aenv.isActive()) ++sounding;
+        const float chordT = 1.0f / std::sqrt(1.0f + 0.22f * (float)std::max(0, sounding - 1));
         for (int i = 0; i < ctx.numFrames; ++i)
         {
-            const float g = volume_.process();
+            chordG_ += (chordT - chordG_) * chordA_;
+            const float g = volume_.process() * chordG_;
             float l = L[i] * g, r = (R != L) ? R[i] * g : l;
             lim_.process(l, r);
-            L[i] = softClip(l);
-            if (R != L) R[i] = softClip(r);
+            L[i] = big::safeOut(l);
+            if (R != L) R[i] = big::safeOut(r);
         }
         if (R != L) fx_.process(L, R, ctx.numFrames, readFx());
     }
 
 private:
     big::ModFx fx_;
-    big::BusLimiter lim_;
+    big::SmoothLimiter lim_; float chordG_ = 1.0f, chordA_ = 0.001f;
     big::ModFxParams readFx() const
     {
         big::ModFxParams p;

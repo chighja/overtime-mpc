@@ -43,6 +43,10 @@ The original's factory memory lists were not available to me, so these programs 
 - **G** (49-56): G1 Unison Brass, G2 Super Saw, G3 Unison Bass, G4 Unison Sync, G5 Unison Pad, G6 Octave Stack, G7 Funk Unison, G8 Unison PWM
 - **H** (57-64): H1 Shimmer Pad, H2 Shimmer Keys, H3 Hall Strings, H4 Angel Choir, H5 Space Pluck, H6 Plate Brass, H7 Cathedral Pad, H8 Shimmer Lead
 
+## 2.1.1 - cleaner full chords
+
+- Lookahead bus limiter (smooth, no audio-rate gain ripple) and a gentle chord level compensation: full chords no longer get hot or crispy. Single notes are unchanged.
+
 ## 2.1.0 - Chorus and Phaser back, 16 voices
 
 - New **MOD FX** page: Chorus (speed, depth, spread, intensity, mix) and Phaser (rate, depth, center, feedback, 2-12 stages, mix). Both default to off, and the programs that used a chorus have it switched on again. Delay and Reverb stay removed for the future multi-effects plugin. The new controls are added at the end of the parameter list, so 2.0.0 automation keeps working.
