@@ -17,23 +17,15 @@ Mock-ups rendered from the real skin graphics with sample values; the plugin run
 
 ![Overtime LFO MOD](docs/previews/overtime-lfo-mod.jpg)
 
-**CHORUS DELAY**
-
-![Overtime CHORUS DELAY](docs/previews/overtime-chorus-delay.jpg)
-
-**REVERB**
-
-![Overtime REVERB](docs/previews/overtime-reverb.jpg)
-
 
 An 8-voice analog-style polysynth for the Akai MPC in the tradition of the Oberheim OB-Xa. Original design: it is not an emulation or sample copy of any hardware. Black panel, blue pinstripes and walnut cheeks echo the original's look.
 
 ## Sound engine
+- **Analog behaviour:** free-running oscillators; each voice and oscillator has slowly drifting tuning, cutoff, envelope-time and level tolerances (the **Drift** knob scales them); a 12 Hz high-pass on the oscillator bus.
 - **Voices:** 8. Modes: **Poly**, **Unison** (all 8 voices on one note, detuned and spread) and **Mono** (last-note priority, glide).
 - **Two oscillators per voice:** each with a range (16' 8' 4' 2'), a **Saw** switch and a **Pulse** switch (both can be on). Shared **Pulse Width**, Osc 2 semitone and detune, **Osc 2 Sync**, and **Env > Osc2** (filter envelope sweeps Osc 2 pitch). No mixer, as on the original: the two oscillators are summed.
-- **Filter:** resonant low-pass, **2-Pole** or **4-Pole**, with cutoff, resonance, envelope amount, key follow and velocity. Separate filter and amp ADSR.
+- **Filter:** resonant **2-Pole** (with a **Multimode** control that blends low-pass, notch and high-pass) or **4-Pole** low-pass ladder that saturates at every pole, with cutoff, resonance, envelope amount, key follow, velocity (amp) and **Vel > Filter**. Separate filter and amp ADSR.
 - **LFO:** Triangle, Square or Sample & Hold, with rate, delay, and depths to pitch, filter and pulse width; Osc 1 / Osc 2 switches for the pitch depth. The mod wheel adds vibrato and filter sweep.
-- **Effects (only these three):** **Chorus**, **Delay** (free or tempo-synced) and **Reverb** with Room / Hall / Plate / **Shimmer** types (Size, Decay, Pre-Delay, Damp, Shimmer Amount, Shimmer Pitch).
 - Glide stays at 4 or below on every factory program. Program Change (or CC 3) selects programs.
 
 ## Programs (64, 8 banks of 8)
@@ -46,6 +38,14 @@ The original's factory memory lists were not available to me, so these programs 
 - **F** (41-48): F1 Resonance Sweep, F2 Filter Rise, F3 S&H Computer, F4 Wind, F5 Laser, F6 Siren, F7 Sci-Fi Drop, F8 Alarm
 - **G** (49-56): G1 Unison Brass, G2 Super Saw, G3 Unison Bass, G4 Unison Sync, G5 Unison Pad, G6 Octave Stack, G7 Funk Unison, G8 Unison PWM
 - **H** (57-64): H1 Shimmer Pad, H2 Shimmer Keys, H3 Hall Strings, H4 Angel Choir, H5 Space Pluck, H6 Plate Brass, H7 Cathedral Pad, H8 Shimmer Lead
+
+## 2.0.0 - engine update, effects removed
+
+- Effects (Chorus, Delay, Reverb with Shimmer) removed; they will return as a separate multi-effects plugin. Parameter numbering changed, so projects saved with 1.x need their automation re-assigned.
+- Per-voice analog behaviour: each voice and each oscillator has its own small, slowly drifting tuning, cutoff, envelope-time and level tolerance (the Drift knob scales it), and oscillators free-run instead of restarting at zero.
+- The 4-pole ladder now saturates at every pole. The 2-pole filter has a new Multimode control that blends low-pass, notch and high-pass.
+- A 12 Hz high-pass on the oscillator bus. New Vel > Filter control (default 25%).
+- All 64 programs re-levelled for the new engine.
 
 ## 1.1.0 - new front panel
 

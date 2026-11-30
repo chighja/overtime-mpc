@@ -197,123 +197,15 @@
           "widget": "knob"
         },
         {
-          "widget": "empty"
-        },
-        {
-          "widget": "empty"
-        }
-      ]
-    },
-    {
-      "name": "CHORUS DELAY",
-      "background": "bg_chorusdelay.png",
-      "controls": [
-        {
-          "param": "Chorus On",
-          "widget": "switch"
-        },
-        {
-          "param": "Chorus Speed",
+          "param": "Vel > Filter",
           "widget": "knob"
         },
         {
-          "param": "Chorus Depth",
-          "widget": "knob"
-        },
-        {
-          "param": "Chorus Spread",
-          "widget": "knob"
-        },
-        {
-          "param": "Chorus Intensity",
-          "widget": "knob"
-        },
-        {
-          "param": "Chorus Mix",
+          "param": "Multimode",
           "widget": "knob"
         },
         {
           "widget": "empty"
-        },
-        {
-          "widget": "empty"
-        },
-        {
-          "param": "Delay On",
-          "widget": "switch"
-        },
-        {
-          "param": "Delay Time",
-          "widget": "knob"
-        },
-        {
-          "param": "Delay Sync",
-          "widget": "switch"
-        },
-        {
-          "param": "Delay Division",
-          "widget": "knob",
-          "overlay": "menu"
-        },
-        {
-          "param": "Delay Feedback",
-          "widget": "knob"
-        },
-        {
-          "param": "Delay Damp",
-          "widget": "knob"
-        },
-        {
-          "param": "Delay Width",
-          "widget": "knob"
-        },
-        {
-          "param": "Delay Mix",
-          "widget": "knob"
-        }
-      ]
-    },
-    {
-      "name": "REVERB",
-      "background": "bg_reverb.png",
-      "controls": [
-        {
-          "param": "Reverb On",
-          "widget": "switch"
-        },
-        {
-          "param": "Reverb Type",
-          "widget": "knob",
-          "overlay": "menu"
-        },
-        {
-          "param": "Reverb Size",
-          "widget": "knob"
-        },
-        {
-          "param": "Reverb Decay",
-          "widget": "knob"
-        },
-        {
-          "param": "Reverb Pre-Delay",
-          "widget": "knob"
-        },
-        {
-          "param": "Reverb Damp",
-          "widget": "knob"
-        },
-        {
-          "param": "Shimmer Amount",
-          "widget": "knob"
-        },
-        {
-          "param": "Shimmer Pitch",
-          "widget": "knob",
-          "overlay": "menu"
-        },
-        {
-          "param": "Reverb Mix",
-          "widget": "knob"
         },
         {
           "widget": "empty"

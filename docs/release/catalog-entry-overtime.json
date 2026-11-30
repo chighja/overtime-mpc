@@ -13,7 +13,7 @@
   "brass"
  ],
  "license": "MIT",
- "summary": "OB-Xa-style 8-voice analog polysynth: two oscillators with sync, 2- or 4-pole filter, LFO, Poly/Unison/Mono modes, plus Chorus, Delay and Reverb with Shimmer. 64 original patches. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
- "screenshot": "https://raw.githubusercontent.com/chighja/overtime-mpc/v1.1.0/docs/previews/overtime-filter-env.jpg",
+ "summary": "OB-Xa-style 8-voice analog polysynth: two oscillators with sync, multimode 2-pole or 4-pole ladder filter, LFO, Poly/Unison/Mono modes, free-running oscillators and per-voice analog drift. 64 original patches. Tested offline only (SDK host simulator); not yet run on a device. Needs MPC OS 3.10.1 or later.",
+ "screenshot": "https://raw.githubusercontent.com/chighja/overtime-mpc/v2.0.0/docs/previews/overtime-osc.jpg",
  "asset_pattern": "*-mpc-armv7.zip"
 }
