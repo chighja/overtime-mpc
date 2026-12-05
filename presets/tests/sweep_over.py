@@ -1,6 +1,6 @@
 import subprocess,numpy as np,sys
 sys.path.insert(0,"presets_over")
-from spec import BANKS
+import os; BANKS=__import__(os.environ.get("SPEC","spec")).BANKS
 SO="/home/claude/mpc-plugin-builder-sdk/plugins/Overtime/build/native/overtime.so";SR=44100
 db=lambda v:20*np.log10(max(v,1e-9))
 n=sum(len(b[1]) for b in BANKS);bad=[];rms=[];pk=[]

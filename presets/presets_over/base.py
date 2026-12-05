@@ -6,11 +6,11 @@ DIV=['1/64','1/32T','1/32','1/16T','1/16','1/8T','1/16D','1/8','1/4T','1/8D','1/
 def mk(mode='poly',glide=0,det=12,spr=50,bend=2,drift=35,
        o1=('8','s'),o2=('8','s',0,6),pw=50,sync=False,envo2=0,
        f=(3000,20,'2',40,50),vel=40,fe=(5,400,30,300),ae=(3,300,80,250),
-       lfo=('tri',5,0),lp=(0,1,1,0,0),wh=(40,0),ch=None,dl=None,rv=None,vol=-6):
+       lfo=('tri',5,0),lp=(0,1,1,0,0),wh=(40,0),ch=None,dl=None,rv=None,vol=-6,noise=0):
     assert glide<=4,glide
     d={'kVolume':vol,'kMode':MODE[mode],'kGlide':glide,'kDetune':det,'kSpread':spr,'kBendRange':bend,'kDrift':drift,
-       'kO1Range':RNG[o1[0]],'kO1Saw':int('s' in o1[1]),'kO1Pulse':int('p' in o1[1]),
-       'kO2Range':RNG[o2[0]],'kO2Saw':int('s' in o2[1]),'kO2Pulse':int('p' in o2[1]),'kO2Semi':o2[2],'kO2Detune':o2[3],
+       'kO1Range':RNG[o1[0]],'kO1Saw':int('s' in o1[1]),'kO1Pulse':int('p' in o1[1]),'kO1Tri':int('t' in o1[1]),'kNoise':noise,
+       'kO2Range':RNG[o2[0]],'kO2Saw':int('s' in o2[1]),'kO2Pulse':int('p' in o2[1]),'kO2Tri':int('t' in o2[1]),'kO2Semi':o2[2],'kO2Detune':o2[3],
        'kPW':pw,'kSync':int(sync),'kEnvO2':envo2,
        'kCutoff':f[0],'kReso':f[1],'kFMode':0 if f[2]=='2' else 1,'kEnvAmt':f[3],'kKeyFollow':f[4],'kVelSens':vel,
        'kLfoShape':SH[lfo[0]],'kLfoRate':lfo[1],'kLfoDelay':lfo[2],

@@ -5,10 +5,10 @@
   },
   "qlinkGroups": "rows",
   "style": {
-    "background": "ff0e0f12",
-    "accent": "ff2a6ed0",
-    "text": "ffece6d6",
-    "muted": "ff96a0b2"
+    "background": "ff0b0b0d",
+    "accent": "ffe6221c",
+    "text": "fff2efe6",
+    "muted": "ffa8a49a"
   },
   "pages": [
     {
@@ -104,35 +104,35 @@
         },
         {
           "param": "Filt Attack",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Filt Decay",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Filt Sustain",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Filt Release",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Amp Attack",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Amp Decay",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Amp Sustain",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Amp Release",
-          "widget": "fader"
+          "widget": "knob"
         },
         {
           "param": "Key Follow",
@@ -205,16 +205,20 @@
           "widget": "knob"
         },
         {
-          "widget": "empty"
+          "param": "Note Priority",
+          "widget": "switch"
         },
         {
-          "widget": "empty"
+          "param": "Osc1 Triangle",
+          "widget": "switch"
         },
         {
-          "widget": "empty"
+          "param": "Osc2 Triangle",
+          "widget": "switch"
         },
         {
-          "widget": "empty"
+          "param": "Noise",
+          "widget": "knob"
         }
       ]
     },

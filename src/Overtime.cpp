@@ -27,7 +27,8 @@ using namespace mpc::dsp;
 
 namespace {
 
-constexpr int kPresetCC = 3;      // CC 3 = select program 0..102 (fallback for Program Change)
+constexpr int kPresetCC = 3;      // CC 3 = select program inside the bank chosen with CC 0 (fallback for Program Change)
+#include "banks.inc"
 
 using Ladder = big::Ladder;
 
@@ -134,6 +135,7 @@ public:
         kFilterVel, kMulti,
         kPhOn, kPhRate, kPhDepth, kPhCenter, kPhFeedback, kPhStages, kPhMix,
         kChOn, kChSpeed, kChDepth, kChSpread, kChIntensity, kChMix,
+        kPriority, kO1Tri, kO2Tri, kNoise,
         kNumParams
     };
 
@@ -215,6 +217,10 @@ public:
         addParam(floatParam("chspr",  "Chorus Spread",  0.0f, 100.0f, 60.0f, "%", 0));
         addParam(floatParam("chint",  "Chorus Intensity", 0.0f, 100.0f, 35.0f, "%", 0));
         addParam(floatParam("chmix",  "Chorus Mix",     0.0f, 100.0f, 50.0f, "%", 0));
+        addParam(choiceParam("priority","Note Priority", {"Low", "High", "Last"}, 2));   // Unison / Mono only
+        addParam(boolParam  ("o1tri",   "Osc1 Triangle", false));
+        addParam(boolParam  ("o2tri",   "Osc2 Triangle", false));
+        addParam(floatParam ("noise",   "Noise",         0.0f, 100.0f, 0.0f, "%", 0));
 
         if (numParams() != kNumParams) mpc::log("Overtime: parameter count mismatch (%d vs %d)", numParams(), (int)kNumParams);
 
@@ -239,6 +245,7 @@ public:
             v.lad.setSampleRate(sampleRate); v.dc.setSampleRate((float)sampleRate);
             v.fenv.setSampleRate(sampleRate); v.aenv.setSampleRate(sampleRate);
         }
+        for (int i = 0; i < kNumVoices; ++i) voices_[i].nzs ^= (uint32_t)(i + 1) * 2654435761u;
         lfo_.setSampleRate(sampleRate);
         controllers_.prepare(sampleRate, 10.0f);
         volume_.setTime(10.0f, sampleRate);
@@ -323,14 +330,14 @@ private:
         float velGain = 1.0f, detuneCt = 0.0f, gl = 0.7f, gr = 0.7f, gain = 1.0f;
         float lfoFade = 0.0f;
         float inc1 = 0.0f, inc2 = 0.0f, pw = 0.5f, cutHz = 1000.0f;
-        int ctrl = 0;
+        int ctrl = 0; uint32_t nzs = 2463534242u;
     };
     struct Group { int note = -1; int vel = 0; bool gate = false, sustained = false; uint32_t order = 0; };
     struct Held { int note = 0; int vel = 0; bool held = false; };
 
     struct Settings
     {
-        int mode = 0, nv = 1, groups = 16, mask1 = 1, mask2 = 1, fmode = 0;
+        int mode = 0, nv = 1, groups = 16, mask1 = 1, mask2 = 1, fmode = 0; float noise = 0.0f;
         float ratio1 = 1, ratio2 = 1, semi2 = 0, pw = 0.5f, envO2 = 0; bool sync = false;
         float cutoff = 3000, reso = 0.2f, envAmt = 0.4f, keyFol = 0.5f, velSens = 0.4f;
         float lfoPitch = 0, lfoFilter = 0, lfoPW = 0, wheelPitch = 0.4f, wheelFilter = 0; bool lfoO1 = true, lfoO2 = true;
@@ -342,8 +349,9 @@ private:
     void updateBlockSettings(mpc::ProcessContext& ctx)
     {
         refreshMode();
-        s_.mask1 = (getBool(kO1Saw) ? 1 : 0) | (getBool(kO1Pulse) ? 2 : 0);
-        s_.mask2 = (getBool(kO2Saw) ? 1 : 0) | (getBool(kO2Pulse) ? 2 : 0);
+        s_.mask1 = (getBool(kO1Saw) ? 1 : 0) | (getBool(kO1Pulse) ? 2 : 0) | (getBool(kO1Tri) ? 4 : 0);
+        s_.noise = get(kNoise) * 0.01f;
+        s_.mask2 = (getBool(kO2Saw) ? 1 : 0) | (getBool(kO2Pulse) ? 2 : 0) | (getBool(kO2Tri) ? 4 : 0);
         s_.ratio1 = std::exp2((float)(getInt(kO1Range) - 1)); s_.ratio2 = std::exp2((float)(getInt(kO2Range) - 1));
         s_.semi2 = (float)getInt(kO2Semi) + get(kO2Detune) * 0.01f;
         s_.pw = get(kPW) * 0.01f; s_.sync = getBool(kSync); s_.envO2 = get(kEnvO2) * 0.01f;
@@ -388,9 +396,10 @@ private:
     {
         if (ev.isNoteOn()) { if (s_.groups > 1) polyNoteOn(ev.note(), ev.velocity()); else monoNoteOn(ev.note(), ev.velocity()); }
         else if (ev.isNoteOff()) { if (s_.groups > 1) polyNoteOff(ev.note()); else monoNoteOff(ev.note()); }
-        else if (ev.isProgramChange()) selectProgram(ev.data[1]);
+        else if (ev.isProgramChange()) selectBankProgram(ev.data[1]);
         else if (ev.isAllNotesOff()) panic();
-        else if (ev.isController() && ev.controller() == kPresetCC) selectProgram(ev.controllerValue());
+        else if (ev.isController() && ev.controller() == 0) bankSel_ = ev.controllerValue();   // bank select MSB: 0..kNumBanks-1
+        else if (ev.isController() && ev.controller() == kPresetCC) selectBankProgram(ev.controllerValue());
         else if (ev.isController() && ev.controller() == cc::Sustain)
         {
             controllers_.handle(ev);
@@ -400,6 +409,13 @@ private:
         }
         else if (ev.isPitchBend()) bendSemis_ = (float)ev.pitchBend() / 8192.0f * s_.bendRange;
         else controllers_.handle(ev);
+    }
+
+    // Program Change / CC3 pick a program inside the bank chosen with CC0 (bank 0 = the first bank).
+    void selectBankProgram(int p)
+    {
+        const int b = bankSel_ < kNumBanks ? bankSel_ : 0;
+        if (p >= 0 && p < kBankSize[b]) selectProgram(kBankStart[b] + p);
     }
 
     // Apply a built-in program from the audio thread (Plugin::setProgram would also schedule a reset()).
@@ -518,7 +534,11 @@ private:
     {
         Group& g = groups_[0];
         if (stackN_ == 0) { if (g.gate) releaseGroup(0); return; }
-        const Held& t = stack_[stackN_ - 1];
+        int pick = stackN_ - 1;                      // Last
+        const int prio = getInt(kPriority);          // 0 Low, 1 High, 2 Last
+        if (prio == 0) { for (int i = 0; i < stackN_; ++i) if (stack_[i].note < stack_[pick].note || (stack_[i].note == stack_[pick].note && i > pick)) pick = i; }
+        else if (prio == 1) { for (int i = 0; i < stackN_; ++i) if (stack_[i].note > stack_[pick].note) pick = i; }
+        const Held& t = stack_[pick];
         if (!g.gate) { startGroup(0, t.note, t.vel, true); return; }
         const bool changed = (t.note != g.note);
         if (changed)
@@ -589,7 +609,9 @@ private:
                 if (s_.sync && wrapped) v.o2.ph = frac * v.inc2;
             }
             if (s_.mask2) { bool w2; float f2; y2 = v.o2.tickMask(v.inc2, s_.mask2, v.pw, w2, f2); }
-            float x = v.dc.process((y1 + y2) * 0.5f);
+            v.nzs ^= v.nzs << 13; v.nzs ^= v.nzs >> 17; v.nzs ^= v.nzs << 5;
+            const float nz = (float)(int32_t)v.nzs * (1.0f / 2147483648.0f);
+            float x = v.dc.process((y1 + y2) * 0.5f + nz * s_.noise * 0.6f);
             x = (s_.fmode == 1) ? v.lad.process(x) : v.svf.process(x);
 
             const float amp = ae * v.velGain * v.gain * v.an.gainMul(s_.drift);
@@ -605,6 +627,7 @@ private:
     Held stack_[kMaxHeld];
     int stackN_ = 0;
     bool sustainDown_ = false;
+    int bankSel_ = 0;
     int lastMode_ = -1;
     uint32_t counter_ = 0;
     float bendSemis_ = 0.0f, wheel_ = 0.0f;

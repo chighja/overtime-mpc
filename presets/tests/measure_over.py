@@ -1,6 +1,6 @@
 import subprocess, numpy as np, json, sys, os
 sys.path.insert(0,"presets_over")
-from spec import BANKS
+import os; BANKS=__import__(os.environ.get("SPEC","spec")).BANKS
 SO="/home/claude/mpc-plugin-builder-sdk/plugins/Overtime/build/native/overtime.so"; SR=44100
 VOLF="presets_over/volumes.json"
 vols=json.load(open(VOLF)) if os.path.exists(VOLF) else {}
